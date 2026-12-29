@@ -1,8 +1,4 @@
 /* Tipografi lokal, utilitas, dan komposisi beranda asli. */
-@import "@fontsource-variable/plus-jakarta-sans/latin.css";
-@import "@fortawesome/fontawesome-free/css/fontawesome.min.css";
-@import "@fortawesome/fontawesome-free/css/solid.min.css";
-@import "@fortawesome/fontawesome-free/css/regular.min.css";
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
 @source "./";
