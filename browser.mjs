@@ -35,8 +35,16 @@ try {
   const test=id=>page.getByTestId(id);
   const link=p=>p.path?p.path+'/':'';
   const examine=async(p)=>{
-    await test('ilustrasi').waitFor({state:'visible'});
-    await page.evaluate(async()=>{await document.fonts.ready;await document.querySelector('[data-testid="ilustrasi"]').decode()});
+    await page.waitForURL(url+link(p));
+    const photo=page.locator('img[data-testid="ilustrasi"][src="'+p.image+'"]');
+    await photo.waitFor({state:'visible'});
+    await page.waitForFunction(src=>{
+      const img=document.querySelector('img[data-testid="ilustrasi"]');
+      return img?.getAttribute('src')===src && img.complete && img.naturalWidth>0 &&
+        img.naturalHeight>0 && img.currentSrc===new URL(src,document.baseURI).href;
+    },p.image);
+    await page.evaluate(async()=>{await document.fonts.ready});
+    assert.equal(await photo.getAttribute('alt'),p.alt);
     assert.equal(await page.title(),p.title);
     assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),site.url+link(p));
     assert.equal((await test('breadcrumb').locator('[aria-current]').textContent()).trim(),p.label);
@@ -75,7 +83,9 @@ try {
   await test('menu').click();
   await test('nav-beranda').click();
   await test('lihat-produk').waitFor();
+  await examine(site.pages[0]);
   await page.locator('summary').first().click();
+  await page.locator('details[open]').waitFor({state:'visible'});
   assert.equal(await page.locator('details[open]').count(),1);
   await test('lihat-produk').click();
   await test('demo').waitFor();
@@ -101,6 +111,7 @@ try {
   const failed=browser?.contexts()[0]?.pages()[0];
   if (failed) {
     console.error('Uji berhenti di',failed.url());
+    console.error('Gambar dan pesan di layar',await failed.locator('main').evaluate(main=>[main.querySelector('img')?.currentSrc,main.querySelector('.sample-foot')?.textContent]));
     await failed.screenshot({path:'reports/failure.jpg',animations:'disabled'});
   }
   throw error;
