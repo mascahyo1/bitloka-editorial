@@ -1,0 +1,58 @@
+<!-- Satu nomor toko, dua petugas. Seluruh percakapan bersifat fiktif. -->
+<section class="shell rehearsal" aria-labelledby="demo-title" data-testid="handoff">
+  <div class="script">
+    <p class="eyebrow">Simulasi WAnterprise</p>
+    <h2 id="demo-title">Dari chat<br><em>sampai diantar.</em></h2>
+    <p class="copy">Coba layani pesanan Sari sebagai Dina dan Bayu. Keduanya membalas dari nomor WhatsApp toko yang sama.</p>
+    <ol class="steps" aria-label="Tahap pesanan">
+      @for (item of steps; track item.title; let i = $index) {
+        <li [class.done]="position()>i">
+          <button type="button" (click)="position.set(i)" [attr.data-testid]="'step-'+i"
+            [attr.aria-current]="position()===i?'step':null">
+            <span class="step-number" aria-hidden="true">@if(position()>i){<i class="fa-solid fa-check"></i>}@else { {{i+1}} }</span>
+            {{item.title}}
+          </button>
+        </li>
+      }
+    </ol>
+    <a routerLink="/produk" class="textlink">Kenali WAnterprise <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+  </div>
+  <div class="stage" id="simulasi" tabindex="-1" aria-label="Percakapan simulasi" role="region">
+    <div class="inbox">
+      <div class="inbox-head">
+        <span class="shop-icon"><i class="fa-solid fa-store" aria-hidden="true"></i></span>
+        <strong>Toko Sore</strong>
+        <span class="sim-label">Simulasi</span>
+      </div>
+      <div class="thread" data-testid="thread">
+        @for (chat of [scene()]; track chat.title) {
+          <div class="scene" [class.complete]="finished()">
+            @if(position()>0){
+              <p class="context"><i class="fa-solid fa-box" aria-hidden="true"></i> Pesanan Sari · 2 kotak brownies</p>
+            }
+            <div class="incoming">
+              <span class="initial" aria-hidden="true">S</span>
+              <p><b>Sari</b>{{chat.prompt}}</p>
+            </div>
+            @if(position()===1){
+              <p class="transfer">Dina <i class="fa-solid fa-arrow-right" aria-hidden="true"></i> Bayu · Pengiriman</p>
+            } @else {
+              <p class="outgoing"><b>{{chat.role}}</b>{{chat.response}}</p>
+              <span class="receipt">
+                @if(finished()){<i class="fa-solid fa-check-double" aria-hidden="true"></i> Terkirim}
+                @else {Draf balasan}
+              </span>
+            }
+          </div>
+        }
+      </div>
+      <div class="controls">
+        <button class="send" type="button" data-testid="advance" (click)="advance()" [class.repeat]="finished()">
+          {{scene().action}} <i [class]="'fa-solid fa-'+scene().symbol" aria-hidden="true"></i>
+        </button>
+        <p class="visually-hidden" aria-live="polite" aria-atomic="true">{{scene().note}}</p>
+      </div>
+    </div>
+    <p class="demo-note">Simulasi ini tidak mengirim pesan WhatsApp.</p>
+  </div>
+</section>

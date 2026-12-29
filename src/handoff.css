@@ -1,0 +1,80 @@
+/* WAnterprise di Beranda. Tinggi percakapan dipertahankan saat petugas berganti. */
+:host {display:block}
+.rehearsal {display:grid;align-items:center;grid-template-columns:minmax(0, .83fr) minmax(0, 1.17fr);gap:6%;padding-block:clamp(64px,7vw,116px)}
+.script h2 {font-size:clamp(42px,5.2vw,81px);letter-spacing:-.063em;line-height:1.02;margin:20px 0 24px}
+.script h2 em {display:inline-block;font-size:1.06em;white-space:nowrap;letter-spacing:-.058em}
+.script .copy {max-width:37ch}
+.steps {list-style:none;display:grid;margin:23px 0 0;padding:0;gap:6px}
+.steps li {position:relative}
+.steps li+li::before {content:"";position:absolute;left:16px;bottom:calc(50% + 17px);width:1px;height:17px;background:var(--line)}
+.steps button {display:flex;gap:14px;align-items:center;min-height:44px;font-weight:600;color:var(--soft);font-size:clamp(16px,1.3vw,20px);border-radius:24px;text-align:left}
+.steps button[aria-current],.steps button:hover {color:var(--ink);font-weight:800}
+.step-number {border:1.5px solid currentColor;display:grid;place-items:center;border-radius:50%;width:34px;height:34px;font-size:15px;font-weight:800}
+.steps button[aria-current] .step-number,.steps button:hover .step-number {background:var(--lime);color:#001b27}
+.done .step-number {color:#001b27;background:var(--brand)}
+.script .textlink {margin-top:28px}
+.stage {display:grid;position:relative;isolation:isolate;justify-items:center;align-items:center;align-content:center;overflow:hidden;background:#224bce radial-gradient(#1238a8 1px,transparent 1.25px) 0 0/7px 7px;border:2px solid var(--ink);border-radius:28px;padding:clamp(36px,4.4vw,74px) 9% clamp(24px,2.6vw,48px);color:#001b27;scroll-margin-top:20px}
+.stage:focus-visible {outline:3px solid var(--pop);outline-offset:5px}
+.stage::before {content:"";position:absolute;width:123%;height:44%;transform:rotate(-31deg);border:clamp(4px,.42vw,8px) solid var(--lime);border-radius:50%;z-index:-1}
+.stage::after {content:"";z-index:-1;position:absolute;top:8%;right:6%;width:6%;aspect-ratio:1;background:var(--lime);border-radius:50%}
+.inbox {width:100%;max-width:510px;background:#faf7ee;box-shadow:7px 8px 0 #001b27;border:2px solid #001b27;border-radius:22px;overflow:hidden;isolation:isolate;font-size:clamp(15px,1.12vw,18px);line-height:1.45}
+.inbox-head {display:flex;align-items:center;gap:12px;padding:15px 5%;border-bottom:1.5px solid #001b27;background:#fffef9}
+.inbox-head strong {font-size:1.25em;font-weight:800;letter-spacing:-.04em}
+.shop-icon,.initial {display:grid;place-items:center;border:1.5px solid #001b27;border-radius:50%;width:2.35em;height:2.35em;background:#00ecd7;flex-shrink:0}
+.sim-label {font-size:.82em;font-weight:700;margin-left:auto;letter-spacing:0}
+.thread {display:grid;align-items:center;min-height:20.5em;padding:1.15em 5%}
+.scene {display:flex;flex-direction:column;gap:1em;min-width:0}
+.context,.transfer {font-size:.85em;line-height:1.4;font-weight:650;text-align:center;color:#384c56}
+.context i,.transfer i {margin-right:5px}
+.transfer {align-self:center;color:#001b27;border:1px dashed currentColor;padding:.8em 1.05em;border-radius:16px;background:#effbca}
+.transfer i {margin-inline:6px}
+.incoming {display:flex;align-items:flex-start;gap:.56em}
+.initial {background:#ffbd99;font-weight:800;font-size:.9em}
+.incoming p,.outgoing {width:fit-content;max-width:83%;border:1.3px solid #001b27;border-radius:3px 17px 17px;padding:.75em 1em;background:#fff;text-wrap:pretty}
+.scene b {display:block;margin-bottom:.15em;font-weight:800;font-size:.89em}
+.outgoing {align-self:flex-end;border-radius:17px 3px 17px 17px;background:#c0f8f0;border-style:dashed}
+.receipt {align-self:flex-end;font-size:.82em;font-weight:650;margin-top:-.9em;color:#38505a}
+.complete .outgoing {border-style:solid;background:#d9f990}
+.complete .receipt {color:#00685b}
+.controls {padding:0 5% 5%}
+.send {background:#001b27;display:flex;justify-content:center;align-items:center;gap:12px;border-radius:40px;padding:.9em .6em;color:white;font-weight:750;min-height:48px;width:100%;line-height:1.25;letter-spacing:-.016em}
+.send i {color:var(--lime);font-size:.93em}
+.send:hover {background:#1642be}
+.send.repeat {background:var(--lime);border:1.5px solid #001b27;color:#001b27}
+.send.repeat i {color:inherit}
+.send.repeat:hover {background:var(--brand)}
+.send:focus-visible {outline:3px solid #214bd1;outline-offset:3px}
+.demo-note {color:white;text-align:center;font-weight:600;font-size:clamp(12px,.93vw,15px);margin-top:25px}
+@media(min-width:861px) and (max-width:1100px){
+  .rehearsal {gap:4%;grid-template-columns:minmax(0,42fr) minmax(0,54fr)}
+  .stage {padding-inline:6%}
+  .script h2 {font-size:5.05vw}
+}
+@media(max-width:860px){
+  .rehearsal {grid-template-columns:1fr;gap:32px;padding-block:50px}
+  .script h2 {font-size:clamp(40px,7.9vw,58px);margin:15px 0 16px}
+  .script .copy {max-width:52ch}
+  .steps {display:none}
+  .script .textlink {margin-top:18px}
+  .stage {padding-inline:8%}
+}
+@media(max-width:530px){
+  .rehearsal {padding-block:42px;gap:25px}
+  .script h2 {font-size:10.4vw}
+  .stage {border-radius:21px;padding:26px 4.5% 16px;scroll-margin-top:10px}
+  .inbox {border-radius:16px;font-size:clamp(13px,3.65vw,16px);box-shadow:4px 5px 0 #001b27}
+  .inbox-head {padding-block:12px;gap:9px}
+  .thread {padding:1em 4%;min-height:22.5em}
+  .scene {gap:.85em}
+  .incoming p,.outgoing {padding:.66em .83em;max-width:88%}
+  .receipt {margin-top:-.6em}
+  .demo-note {font-size:11.8px;margin-top:18px}
+  .send {min-height:46px;gap:8px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .scene {animation:hand-in .26s ease-out}
+  .complete .outgoing {animation:hand-sent .38s cubic-bezier(.25,1.35,.5,1)}
+  .send:active {transform:scale(.975)}
+  @keyframes hand-in {from{opacity:.36;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes hand-sent {from{transform:scale(.94) rotate(-2deg)}to{transform:none}}
+}

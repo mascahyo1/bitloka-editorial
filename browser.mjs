@@ -83,6 +83,12 @@ try {
         await examine(p);
         await page.mouse.move(1,1);
         if (width===390||width===1536||(width===1366&&p.path==='produk')) await page.screenshot({animations:'disabled',path:'reports/'+(p.path||'beranda')+'-'+width+'-'+mode+'.jpg',quality:78});
+        if (!p.path && (width===390 || width===1366)) {
+          const demo = test('handoff');
+          await demo.scrollIntoViewIfNeeded();
+          await demo.screenshot({animations:'disabled',path:'reports/simulasi-'+width+'-'+mode+'.jpg',quality:85});
+          await page.evaluate(()=>window.scrollTo(0,0));
+        }
       }
     }
     console.log('PASS direct URL, phone, tablet, laptop, desktop, both themes',link(p)||'home');
@@ -96,6 +102,39 @@ try {
   await test('nav-beranda').click();
   await test('lihat-produk').waitFor();
   await examine(site.pages[0]);
+  // Latihan tiga tindakan harus tetap lokal di Beranda, juga setelah ganti tema.
+  await test('coba-simulasi').click();
+  await page.waitForURL(url+'#simulasi');
+  await test('handoff').waitFor({state:'visible'});
+  const advance = test('advance');
+  const thread = test('thread');
+  const confirmTurn = async (action,expected) => {
+    await page.getByRole('button',{name:action,exact:true}).waitFor({state:'visible'});
+    assert.equal((await advance.innerText()).trim(),action);
+    assert((await thread.innerText()).includes(expected),'Isi chat: '+expected);
+    assert.equal(await test('breadcrumb').count(),0);
+    assert.equal(page.url(),url+'#simulasi');
+  };
+  await confirmTurn('Balas sebagai Dina','dua kotak brownies');
+  await advance.click();
+  await confirmTurn('Alihkan ke Bayu','sebelum jam empat');
+  await test('theme').click();
+  await confirmTurn('Alihkan ke Bayu','sebelum jam empat');
+  await advance.click();
+  await confirmTurn('Kirim kabar sebagai Bayu','Bayu · Pengiriman');
+  await advance.click();
+  await confirmTurn('Ulangi simulasi','Terkirim');
+  await advance.click();
+  await confirmTurn('Balas sebagai Dina','dua kotak brownies');
+  await page.setViewportSize({width:1366,height:768});
+  await test('step-2').click();
+  await confirmTurn('Kirim kabar sebagai Bayu','Bayu · Pengiriman');
+  await test('step-0').click();
+  await confirmTurn('Balas sebagai Dina','dua kotak brownies');
+  await test('pesan-sari').click();
+  await page.locator('#simulasi').waitFor({state:'visible'});
+  await page.setViewportSize({width:390,height:844});
+  console.log('PASS demo pesanan, pergantian petugas, reset, dan navigasi tahap');
   await page.locator('summary').first().click();
   await page.locator('details[open]').waitFor({state:'visible'});
   assert.equal(await page.locator('details[open]').count(),1);

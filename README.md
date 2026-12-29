@@ -8,6 +8,12 @@ Frontend Angular 22, Tailwind CSS 4, Font Awesome, dan Plus Jakarta Sans. Preren
 
 Gunakan Node.js 24.15 atau lebih baru dalam seri 24. Jalankan `npm ci`, lalu `npm start`. Untuk memeriksa hasil produksi, jalankan `npm run build`, `npm test`, dan `npm run test:browser` dengan Chrome terpasang. Hasil produksi ada di `dist/bitloka/browser`. Pengujian browser mencakup lebar 390, 768, 1366, dan 1536 piksel serta dua tema.
 
+## Simulasi WAnterprise di Beranda
+
+Tautan `#simulasi` membuka percakapan fiktif di Toko Sore. Pengunjung bisa membalas sebagai Dina, mengalihkan pesan ke Bayu, memberi kabar pengiriman, dan mengulang. Data berada di `src/handoff.ts`. Tidak ada API WhatsApp, penyimpanan pesan, atau pengiriman data pelanggan. Tombol utama mengikuti urutan percakapan. Pada layar lebar pengunjung juga bisa memilih tahap secara langsung.
+
+Uji Chrome memeriksa isi pesan, pergantian tema di tengah percakapan, pilihan tahap, serta pengulangan. Lihat hasil gambar di `reports/simulasi-*.jpg`. Untuk memulihkan tampilan sebelumnya gunakan tag `v1.1.1` dan jalankan kembali alur publikasi.
+
 ## Pengaturan
 
 - `src/site.json` menyimpan URL dasar, metadata, dan kontak. Isi nomor internasional dengan awalan +62. Tautan produk wajib HTTPS. Selama kosong, kontak ditandai sebagai contoh dan tidak dapat dihubungi.

@@ -19,6 +19,12 @@ for(const p of site.pages) {
   assert(html.includes('<title>'+p.title+'</title>'),url+' title');
   assert.equal((html.match(/<h1\b/gi)||[]).length,1,url);
   assert.equal((html.match(/data-testid="breadcrumb"/g)||[]).length,p.path?1:0,url+' breadcrumb');
+  assert.equal((html.match(/id="simulasi"/g)||[]).length,p.path?0:1,url+' simulasi');
+  if(!p.path) {
+    assert(html.includes('Balas sebagai Dina'),'Simulasi Beranda harus tersedia pada prerender');
+    assert(html.includes('data-testid="coba-simulasi"'));
+    assert(html.includes('data-testid="pesan-sari"'));
+  }
   assert.equal((html.match(/rel="canonical"/g)||[]).length,1);
   const tags=html.match(/<(?:meta|link) [^>]+>/g) || [];
   for (const [selector,value] of [['rel="canonical"',url],['name="description"',p.description],['property="og:url"',url],['property="og:title"',p.title],['name="twitter:card"','summary_large_image']]) {

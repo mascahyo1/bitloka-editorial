@@ -1,4 +1,4 @@
-<!-- Sampul pilihan BitLoka, pengantar dan pertanyaan umum. -->
+<!-- Sampul BitLoka, simulasi WAnterprise, cerita merek, dan pertanyaan umum. -->
 <section id="beranda" class="hero" aria-labelledby="headline">
     <div class="cover">
       <div class="pitch">
@@ -38,9 +38,19 @@
 </svg>
         </h1>
         <p class="lead">Kami bikin aplikasi untuk memudahkan<br> pekerjaan sehari-hari.</p>
-        <a class="btn" data-testid="lihat-produk" routerLink="/produk">Lihat produk <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></span></a>
+        <div class="hero-actions">
+          <a class="btn" data-testid="lihat-produk" routerLink="/produk">Lihat produk <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="try-link" data-testid="coba-simulasi" routerLink="/" fragment="simulasi">
+            <span class="play"><i class="fa-solid fa-play" aria-hidden="true"></i></span> Coba demo
+          </a>
+        </div>
       </div>
       <figure class="art"><img fetchpriority="high" width="1330" height="1182" [alt]="page.alt" [src]="page.image" data-testid="ilustrasi"></figure>
+      <a class="ping" routerLink="/" fragment="simulasi" data-testid="pesan-sari" aria-label="Coba demo dengan membalas pesan Sari">
+        <span class="sender" aria-hidden="true">S</span>
+        <span><strong>Sari</strong><span>Kak, browniesnya masih ada?</span></span>
+        <i class="fa-solid fa-reply" aria-hidden="true"></i>
+      </a>
     </div>
   </section>
   <div class="band">
@@ -56,19 +66,18 @@
       </div>
     </a>
   </div>
+  <bl-handoff/>
   <section class="shell section about" id="tentang" aria-labelledby="aboutTitle">
-    <div class="split">
+    <div class="origin">
+      <figure class="scrap">
+        <img src="tentang-kami.webp" width="1024" height="504" loading="lazy" decoding="async" alt="Ilustrasi tim BitLoka berdiskusi di meja kerja.">
+      </figure>
       <div class="about-blurb">
         <p class="eyebrow">Tentang BitLoka</p>
-        <h2 id="aboutTitle">Dari satu bit <em>ke satu dunia.</em></h2>
-        <p class="copy">Bit adalah satuan terkecil data digital. Loka berarti dunia atau ruang. Di BitLoka, kami membangun produk digital sendiri, satu per satu.</p>
-        <p class="copy">Idenya sering datang dari pekerjaan kami atau cerita teman. Kalau banyak orang menemui kendala yang sama, kami mulai mencari cara untuk memudahkannya.</p>
+        <h2 id="aboutTitle">Dari satu bit<br><em>ke satu dunia.</em></h2>
+        <p class="copy">Bit adalah satuan terkecil data digital. Loka berarti ruang atau dunia. Di BitLoka, kami membangun aplikasi dari masalah yang sering kami temui saat bekerja.</p>
+        <p class="copy">Misalnya, siapa yang membalas pelanggan saat rekan satu tim berganti giliran? Itulah salah satu pekerjaan yang kami permudah lewat WAnterprise.</p>
         <a class="textlink" routerLink="/tentang-kami">Cerita BitLoka <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-      </div>
-      <div class="pillars">
-        <article class="pillar"><span class="symbol"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 20v-2c0-5-11-5-11 0v2M12 8a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0Zm4-3c4 0 4 6 0 6m1 3q4 .6 4 4v2"/></svg></span></span><div><h3>Berangkat dari pengguna</h3><p>Kami mendengarkan bagaimana orang bekerja untuk memilih fitur mana yang perlu dibuat lebih dulu.</p></div></article>
-        <article class="pillar"><span class="symbol"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></svg></span></span><div><h3>Fleksibel untuk banyak bisnis</h3><p>Nama perusahaan, susunan tim, dan pembagian tugas bisa berubah. Aplikasi kami dirancang agar pengaturannya bisa ikut berubah.</p></div></article>
-        <article class="pillar"><span class="symbol"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 0 1 14-4l2 2m0-6v6h-6m6 4a8 8 0 0 1-14 4l-2-2m0 6v-6h6"/></svg></span></span><div><h3>Terus kami perbaiki</h3><p>Masukan pengguna membantu kami menyederhanakan alur kerja dan menjaga aplikasi tetap cepat saat data bertambah.</p></div></article>
       </div>
     </div>
   </section>
