@@ -61,13 +61,16 @@ try {
         if(await page.locator('html').getAttribute('data-mode')!==mode) await test('theme').click();
         await page.locator('html[data-mode='+mode+']').waitFor({state:'attached'});
         await examine(p);
-        if (width===390||width===1536) await page.screenshot({path:'reports/'+(p.path||'beranda')+'-'+width+'-'+mode+'.jpg',quality:78});
+        await page.mouse.move(1,1);
+        if (width===390||width===1536) await page.screenshot({animations:'disabled',path:'reports/'+(p.path||'beranda')+'-'+width+'-'+mode+'.jpg',quality:78});
       }
     }
     console.log('PASS direct URL, phone, tablet, laptop, desktop, both themes',link(p)||'home');
   }
   await test('menu').click();
+  await test('nav-beranda').waitFor({state:'visible'});
   await page.keyboard.press('Escape');
+  await test('nav-beranda').waitFor({state:'hidden'});
   assert.equal(await test('menu').getAttribute('aria-expanded'),'false');
   await test('menu').click();
   await test('nav-beranda').click();
@@ -78,8 +81,12 @@ try {
   await test('demo').waitFor();
   await examine(site.pages[1]);
   await test('demo-1').click();
+  await test('demo').getByText('Ditangani oleh Bayu',{exact:true}).waitFor();
+  assert.equal(await test('demo-1').getAttribute('aria-pressed'),'true');
   assert((await test('demo').innerText()).includes('Bayu'));
   await test('demo-2').click();
+  await test('demo').getByText('Ditangani oleh Sari',{exact:true}).waitFor();
+  assert.equal(await test('demo-2').getAttribute('aria-pressed'),'true');
   assert((await test('demo').innerText()).includes('Sari'));
   await test('footer-kebijakan-privasi').click();
   await test('toc-1').click();
@@ -90,4 +97,11 @@ try {
   assert.equal(await page.evaluate(()=>performance.getEntriesByType('navigation').length),1);
   assert.deepEqual(errors,[]);
   console.log('PASS navigation, FAQ, tabs, breadcrumb, TOC and contact');
+} catch (error) {
+  const failed=browser?.contexts()[0]?.pages()[0];
+  if (failed) {
+    console.error('Uji berhenti di',failed.url());
+    await failed.screenshot({path:'reports/failure.jpg',animations:'disabled'});
+  }
+  throw error;
 } finally {await browser?.close();server.close()}

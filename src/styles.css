@@ -22,7 +22,7 @@ body :where(header,footer,main,figure,h1,h2,h3,ul,p){margin:0;padding:0}
 body :where(button,summary,a){font:inherit;color:inherit;line-height:inherit;text-decoration:none;letter-spacing:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 body button,summary{cursor:pointer;background:none;padding:0}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--pop);outline-offset:5px}
-a,button,.symbol,summary,.round-arrow{transition:color .18s,background .18s,border-color .18s,transform .2s}
+a,button,.symbol,summary,.round-arrow{transition:transform .2s}
 svg,img{display:block;max-width:100%}
 [hidden]{display:none!important}
 ::selection{color:#001b27;background:#cefa38}
