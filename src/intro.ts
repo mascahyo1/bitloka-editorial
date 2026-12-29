@@ -6,7 +6,7 @@ import type { Page } from './seo';
 @Component({
   selector:'bl-intro',
   template: `
-    <section class="shell intro">
+    <section class="shell intro" data-testid="page-intro">
       <div class="lede">
         <p class="eyebrow">{{kicker()}}</p>
         <h1>{{first()}} <em>{{accent()}}</em></h1>

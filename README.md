@@ -2,7 +2,7 @@
 
 [Situs publik](https://mascahyo1.github.io/bitloka-editorial/) · [Sitemap](https://mascahyo1.github.io/bitloka-editorial/sitemap.xml)
 
-Frontend Angular 22, Tailwind CSS 4, Font Awesome, dan Plus Jakarta Sans. Prerender menghasilkan tujuh dokumen HTML. Angular mengambil alih navigasi setelah halaman dimuat. Breadcrumb tersedia pada enam halaman turunan.
+Frontend Angular 22, Tailwind CSS 4, Font Awesome, dan Plus Jakarta Sans. Prerender menghasilkan tujuh dokumen HTML. Angular mengambil alih navigasi setelah halaman dimuat. Breadcrumb tersedia pada enam halaman turunan dengan lebar dan margin yang sama seperti konten utama.
 
 ## Pengembangan
 

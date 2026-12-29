@@ -51,6 +51,12 @@ try {
       await test('breadcrumb').waitFor({state:'visible'});
       assert.equal((await test('breadcrumb').locator('[aria-current]').textContent()).trim(),p.label);
       assert.equal(await test('breadcrumb').getByRole('link',{name:'Beranda'}).getAttribute('href'),base);
+      // Sisi kiri dan kanan breadcrumb harus memakai kisi konten yang sama dengan hero.
+      const crumbBounds=await test('breadcrumb').boundingBox();
+      const introBounds=await test('page-intro').boundingBox();
+      assert(crumbBounds && introBounds,'Breadcrumb dan intro harus terlihat');
+      assert(Math.abs(crumbBounds.x-introBounds.x)<=1 && Math.abs(crumbBounds.width-introBounds.width)<=1,
+        'Lebar/margin breadcrumb tidak sejajar: '+p.path+' '+page.viewportSize().width+'px');
     } else {
       assert.equal(await test('breadcrumb').count(),0,'Breadcrumb tidak boleh tampil di Beranda');
     }
@@ -76,7 +82,7 @@ try {
         await page.locator('html[data-mode='+mode+']').waitFor({state:'attached'});
         await examine(p);
         await page.mouse.move(1,1);
-        if (width===390||width===1536) await page.screenshot({animations:'disabled',path:'reports/'+(p.path||'beranda')+'-'+width+'-'+mode+'.jpg',quality:78});
+        if (width===390||width===1536||(width===1366&&p.path==='produk')) await page.screenshot({animations:'disabled',path:'reports/'+(p.path||'beranda')+'-'+width+'-'+mode+'.jpg',quality:78});
       }
     }
     console.log('PASS direct URL, phone, tablet, laptop, desktop, both themes',link(p)||'home');
