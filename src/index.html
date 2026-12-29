@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- Dokumen awal untuk prerender dan hidrasi Angular. -->
+<html lang="id" data-mode="light">
+<head>
+  <meta charset="utf-8">
+  <base href="/">
+  <title>BitLoka</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#faf7ee">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script>
+    try {
+      if (localStorage.getItem('bitloka-editorial-mode') === 'dark') {
+        document.documentElement.dataset.mode = 'dark';
+        document.querySelector('meta[name=theme-color]').content = '#011724';
+      }
+    } catch {}
+  </script>
+</head>
+<body><bl-root></bl-root></body>
+</html>

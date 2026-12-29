@@ -1,0 +1,93 @@
+// Uji hasil build di Chrome tanpa mengirim pesan, pembayaran, atau permintaan ke luar situs.
+import {chromium} from 'playwright-core';
+import {createServer} from 'node:http';
+import {readFileSync,statSync,mkdirSync} from 'node:fs';
+import {extname,resolve,sep} from 'node:path';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+import site from './src/site.json' with {type:'json'};
+const base = new URL(site.url).pathname;
+const root = resolve('dist/bitloka/browser');
+const types={'.js':'text/javascript','.css':'text/css','.html':'text/html; charset=utf-8','.png':'image/png','.jpeg':'image/jpeg','.jpg':'image/jpeg','.webp':'image/webp','.woff2':'font/woff2','.ico':'image/x-icon'};
+const server = createServer((req,res)=>{
+  try {
+    const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+    if(!path.startsWith(base)) throw Error();
+    let file = resolve(root,path.slice(base.length));
+    if(file!==root && !file.startsWith(root+sep))throw Error();
+    if(statSync(file).isDirectory()) file=resolve(file,'index.html');
+    res.setHeader('Content-Type',types[extname(file)]||'application/octet-stream');
+    res.end(readFileSync(file));
+  }catch{res.writeHead(404,{'Content-Type':'text/html'});res.end(readFileSync(root+'/404.html'))}
+});
+await new Promise(done=>server.listen(0,'127.0.0.1',done));
+const url='http://127.0.0.1:'+server.address().port+base;
+let browser;
+try {
+  browser=await chromium.launch({channel:'chrome',headless:true});
+  mkdirSync('reports',{recursive:true});
+  const page=await browser.newPage();
+  page.setDefaultTimeout(9000);
+  const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('console',msg=>{if(msg.type()==='error')errors.push(msg.text())});
+  page.on('response',res=>{if(res.status()>=400) errors.push(String(res.status())+' '+res.url())});
+  const test=id=>page.getByTestId(id);
+  const link=p=>p.path?p.path+'/':'';
+  const examine=async(p)=>{
+    await test('ilustrasi').waitFor({state:'visible'});
+    await page.evaluate(async()=>{await document.fonts.ready;await document.querySelector('[data-testid="ilustrasi"]').decode()});
+    assert.equal(await page.title(),p.title);
+    assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),site.url+link(p));
+    assert.equal((await test('breadcrumb').locator('[aria-current]').textContent()).trim(),p.label);
+    assert.equal(await page.locator('h1').count(),1);
+    const excess=await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);
+    assert(excess<=1,'Overflow '+excess+'px '+p.path+' '+page.viewportSize().width);
+  };
+  for(const p of site.pages) {
+    const res=await page.goto(url+link(p),{waitUntil:'networkidle'});
+    assert.equal(res.status(),200);
+    await examine(p);
+    if(!p.path){
+      const main=await page.locator('script[src*="main-"]').first().getAttribute('src');
+      const bytes=await (await page.request.get(new URL(main,url).href)).body();
+      const digest=x=>createHash('sha256').update(x).digest('hex');
+      assert.equal(digest(bytes),digest(readFileSync(root+'/'+main.split('/').pop())));
+      console.log('PASS served bundle',digest(bytes));
+    }
+    for(const [width,height] of [[1536,1024],[1366,768],[768,1024],[390,844]]) {
+      await page.setViewportSize({width,height});
+      for (const mode of ['light','dark']){
+        if(await page.locator('html').getAttribute('data-mode')!==mode) await test('theme').click();
+        await page.locator('html[data-mode='+mode+']').waitFor({state:'attached'});
+        await examine(p);
+        if (width===390||width===1536) await page.screenshot({path:'reports/'+(p.path||'beranda')+'-'+width+'-'+mode+'.jpg',quality:78});
+      }
+    }
+    console.log('PASS direct URL, phone, tablet, laptop, desktop, both themes',link(p)||'home');
+  }
+  await test('menu').click();
+  await page.keyboard.press('Escape');
+  assert.equal(await test('menu').getAttribute('aria-expanded'),'false');
+  await test('menu').click();
+  await test('nav-beranda').click();
+  await test('lihat-produk').waitFor();
+  await page.locator('summary').first().click();
+  assert.equal(await page.locator('details[open]').count(),1);
+  await test('lihat-produk').click();
+  await test('demo').waitFor();
+  await examine(site.pages[1]);
+  await test('demo-1').click();
+  assert((await test('demo').innerText()).includes('Bayu'));
+  await test('demo-2').click();
+  assert((await test('demo').innerText()).includes('Sari'));
+  await test('footer-kebijakan-privasi').click();
+  await test('toc-1').click();
+  await page.waitForURL('**/kebijakan-privasi/#hosting');
+  await test('footer-hubungi-kami').click();
+  await test('channels').waitFor();
+  await examine(site.pages[3]);
+  assert.equal(await page.evaluate(()=>performance.getEntriesByType('navigation').length),1);
+  assert.deepEqual(errors,[]);
+  console.log('PASS navigation, FAQ, tabs, breadcrumb, TOC and contact');
+} finally {await browser?.close();server.close()}

@@ -1,0 +1,54 @@
+<!-- Navigasi utama, breadcrumb di setiap halaman, dan tautan kebijakan. -->
+<a class="skip" [routerLink]="['/',current().path]" fragment="isi">Lewati ke isi utama</a>
+<header class="site-head">
+  <div class="bar shell">
+    <a class="brand" routerLink="/" aria-label="BitLoka, kembali ke beranda" data-testid="logo">
+      <img src="brand-dark.png" alt="bitloka" class="night" width="648" height="216">
+      <img src="brand-light.png" alt="bitloka" class="bright" width="648" height="216">
+    </a>
+    <nav class="nav" id="nav" aria-label="Navigasi utama" [class.open]="menu()">
+      @for (page of pages.slice(0,3); track page.path) {
+        <a [routerLink]="['/',page.path]" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}"
+           ariaCurrentWhenActive="page" [attr.data-testid]="'nav-'+(page.path || 'beranda')">{{page.label}}</a>
+      }
+      <a routerLink="/" fragment="faq" data-testid="nav-faq">FAQ</a>
+      <a routerLink="/hubungi-kami" class="mobile-contact">Hubungi kami</a>
+    </nav>
+    <div class="tools flex items-center">
+      <button class="roundbtn" id="theme" data-testid="theme" type="button" (click)="theme()"
+        [attr.aria-label]="dark()?'Pakai mode terang':'Pakai mode gelap'" [title]="dark()?'Pakai mode terang':'Pakai mode gelap'">
+        <i class="sun fa-regular fa-sun" aria-hidden="true"></i><i class="moon fa-regular fa-moon" aria-hidden="true"></i>
+      </button>
+      <a class="header-contact" routerLink="/hubungi-kami" data-testid="nav-kontak">Hubungi kami <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+      <button id="menu" data-testid="menu" class="roundbtn" type="button" (click)="menu.set(!menu())" [attr.aria-expanded]="menu()"
+        aria-controls="nav" [attr.aria-label]="menu()?'Tutup menu':'Buka menu'"><i [class]="menu()?'fa-solid fa-xmark':'fa-solid fa-bars'" aria-hidden="true"></i></button>
+    </div>
+  </div>
+</header>
+<main id="isi" tabindex="-1">
+  <nav class="crumbs shell" aria-label="Breadcrumb" data-testid="breadcrumb">
+    <ol><li><i class="fa-solid fa-house" aria-hidden="true"></i>
+      @if(current().path){<a routerLink="/">Beranda</a>} @else {<span aria-current="page">Beranda</span>}
+    </li>
+    @if(current().path){<li><i class="fa-solid fa-chevron-right" aria-hidden="true"></i><span aria-current="page">{{current().label}}</span></li>}
+    </ol>
+  </nav>
+  <router-outlet></router-outlet>
+</main>
+<footer class="shell">
+  <div class="flex items-center justify-between">
+    <a class="brand" routerLink="/" aria-label="BitLoka, kembali ke beranda">
+      <img src="brand-dark.png" alt="bitloka" class="night" width="648" height="216" loading="lazy">
+      <img src="brand-light.png" alt="bitloka" class="bright" width="648" height="216" loading="lazy">
+    </a>
+    <button type="button" (click)="top()" class="roundbtn up" aria-label="Ke atas"><i class="fa-solid fa-arrow-up"></i></button>
+  </div>
+  <div class="legal flex flex-wrap items-center justify-between">
+    <span>&copy; {{year}} BitLoka</span>
+    <nav aria-label="Informasi dan kebijakan" class="flex flex-wrap gap-6">
+      @for (p of pages.slice(3); track p.path) {
+        <a [routerLink]="['/',p.path]" [attr.data-testid]="'footer-'+p.path" routerLinkActive="active" ariaCurrentWhenActive="page">{{p.label}}</a>
+      }
+    </nav>
+  </div>
+</footer>

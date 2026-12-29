@@ -1,0 +1,74 @@
+{
+  "url": "https://mascahyo1.github.io/bitloka-editorial/",
+  "contacts": {
+    "email": "",
+    "whatsapp": "",
+    "telepon": "",
+    "wanterprise": ""
+  },
+  "pages": [
+    {
+      "path": "",
+      "label": "Beranda",
+      "title": "BitLoka — Aplikasi untuk memudahkan kerja sehari-hari",
+      "description": "Kenali BitLoka, pengembang produk digital dari Indonesia. Lihat bagaimana WAnterprise membantu satu tim melayani pelanggan lewat satu nomor WhatsApp.",
+      "image": "pemilik-usaha.webp",
+      "alt": "Pemilik usaha memeriksa ponsel sambil membawa dua paket pelanggan.",
+      "type": "WebPage"
+    },
+    {
+      "path": "produk",
+      "label": "Produk",
+      "title": "WAnterprise untuk tim layanan WhatsApp | BitLoka",
+      "description": "Kelola satu nomor WhatsApp bersama tim di WAnterprise. Coba simulasi percakapan dan pelajari cara mengatur nomor, anggota, serta akses tiap perusahaan.",
+      "image": "produk.webp",
+      "alt": "Dua anggota tim toko memeriksa pesan di ponsel saat menyiapkan paket.",
+      "type": "CollectionPage"
+    },
+    {
+      "path": "tentang-kami",
+      "label": "Tentang kami",
+      "title": "Tentang BitLoka — Cerita dan cara kami bekerja",
+      "description": "Pelajari arti nama BitLoka, alasan kami membangun produk sendiri, dan cara pengalaman sehari-hari pengguna membentuk pengembangan aplikasi kami.",
+      "image": "tentang-kami.webp",
+      "alt": "Ilustrasi tim pengembang mendiskusikan rancangan di meja kerja.",
+      "type": "AboutPage"
+    },
+    {
+      "path": "hubungi-kami",
+      "label": "Hubungi kami",
+      "title": "Hubungi BitLoka — Pertanyaan produk dan masukan",
+      "description": "Temukan informasi kontak BitLoka untuk menanyakan WAnterprise, menyampaikan masukan, atau mendiskusikan kebutuhan tim Anda.",
+      "image": "hubungi-kami.webp",
+      "alt": "Ilustrasi staf layanan pelanggan memakai headset di depan laptop.",
+      "type": "ContactPage"
+    },
+    {
+      "path": "syarat-ketentuan",
+      "label": "Syarat dan ketentuan",
+      "title": "Syarat dan ketentuan penggunaan situs | BitLoka",
+      "description": "Baca ruang lingkup penggunaan situs BitLoka, cara kerja simulasi WAnterprise, serta perbedaan situs informasi dan layanan produk.",
+      "image": "syarat-ketentuan.webp",
+      "alt": "Papan dokumen, pena biru, dan klip kertas hijau.",
+      "type": "WebPage"
+    },
+    {
+      "path": "kebijakan-privasi",
+      "label": "Kebijakan privasi",
+      "title": "Kebijakan privasi situs | BitLoka",
+      "description": "Ketahui cara situs BitLoka menyimpan pilihan tema, memuat aset, dan menjalankan simulasi, serta cara menghapus preferensi di peramban Anda.",
+      "image": "kebijakan-privasi.webp",
+      "alt": "Gembok hijau di atas laptop tertutup sebagai ilustrasi privasi.",
+      "type": "WebPage"
+    },
+    {
+      "path": "kebijakan-refund",
+      "label": "Kebijakan refund",
+      "title": "Kebijakan refund dan pengembalian dana | BitLoka",
+      "description": "Pelajari status pembayaran di situs BitLoka, informasi pengembalian dana WAnterprise, dan cara aman menanyakan transaksi yang perlu diperiksa.",
+      "image": "kebijakan-refund.webp",
+      "alt": "Struk dan kartu pembayaran di atas sebuah paket.",
+      "type": "WebPage"
+    }
+  ]
+}

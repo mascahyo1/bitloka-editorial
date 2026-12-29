@@ -1,0 +1,8 @@
+# Cache dan keluaran lokal Angular
+node_modules/
+.angular/
+dist/
+reports/
+*.log
+.DS_Store
+.env*
