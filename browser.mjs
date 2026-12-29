@@ -59,6 +59,13 @@ try {
         'Lebar/margin breadcrumb tidak sejajar: '+p.path+' '+page.viewportSize().width+'px');
     } else {
       assert.equal(await test('breadcrumb').count(),0,'Breadcrumb tidak boleh tampil di Beranda');
+      const demoLayout=await test('handoff').evaluate(el=>{
+        const title=el.querySelector('#demo-title').getBoundingClientRect();
+        const accent=el.querySelector('#demo-title em').getBoundingClientRect();
+        const panel=el.querySelector('#simulasi').getBoundingClientRect();
+        return {inside:accent.right<=title.right+1,clear:title.right<=panel.left||title.bottom<=panel.top};
+      });
+      assert(demoLayout.inside && demoLayout.clear,'Judul bertabrakan dengan simulasi pada '+page.viewportSize().width+'px');
     }
     assert.equal(await page.locator('h1').count(),1);
     const excess=await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);
@@ -106,6 +113,14 @@ try {
   await test('coba-simulasi').click();
   await page.waitForURL(url+'#simulasi');
   await test('handoff').waitFor({state:'visible'});
+  const checkAnchor=async()=>{
+    await page.waitForFunction(()=>{
+      const panel=document.getElementById('simulasi')?.getBoundingClientRect();
+      const header=document.querySelector('header.site-head')?.getBoundingClientRect();
+      return panel && header && panel.top >= header.bottom && panel.top <= header.bottom+42;
+    });
+  };
+  await checkAnchor();
   const advance = test('advance');
   const thread = test('thread');
   const confirmTurn = async (action,expected) => {
@@ -131,8 +146,11 @@ try {
   await confirmTurn('Kirim kabar sebagai Bayu','Bayu · Pengiriman');
   await test('step-0').click();
   await confirmTurn('Balas sebagai Dina','dua kotak brownies');
+  await test('nav-beranda').click();
+  await page.waitForURL(url);
   await test('pesan-sari').click();
-  await page.locator('#simulasi').waitFor({state:'visible'});
+  await page.waitForURL(url+'#simulasi');
+  await checkAnchor();
   await page.setViewportSize({width:390,height:844});
   console.log('PASS demo pesanan, pergantian petugas, reset, dan navigasi tahap');
   await page.locator('summary').first().click();

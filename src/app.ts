@@ -1,6 +1,6 @@
 // Rute, navigasi, tema, dan pemulihan posisi baca situs BitLoka.
 import { Component, DOCUMENT, inject, Injectable, signal, ApplicationConfig, provideZonelessChangeDetection, afterNextRender, HostListener } from '@angular/core';
-import { LocationStrategy, PathLocationStrategy } from '@angular/common';
+import { LocationStrategy, PathLocationStrategy, ViewportScroller } from '@angular/common';
 import { provideClientHydration, withEventReplay } from '@angular/platform-browser';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet, provideRouter, Routes, withInMemoryScrolling } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -49,6 +49,8 @@ export class App {
   private readonly seo = inject(Seo);
   private readonly key = 'bitloka-editorial-mode';
   constructor() {
+    // Angular menghitung posisi fragmen sendiri. Sisakan ruang untuk header yang melekat.
+    inject(ViewportScroller).setOffset(() => [0, (this.doc.querySelector('header.site-head')?.getBoundingClientRect().height ?? 0) + 20]);
     this.router.events.pipe(takeUntilDestroyed()).subscribe(event => {
       if (!(event instanceof NavigationEnd)) return;
       const page = this.router.routerState.snapshot.root.firstChild?.data['page'] ?? site.pages[0];

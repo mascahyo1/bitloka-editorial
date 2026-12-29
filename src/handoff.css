@@ -2,7 +2,7 @@
 :host {display:block}
 .rehearsal {display:grid;align-items:center;grid-template-columns:minmax(0, .83fr) minmax(0, 1.17fr);gap:6%;padding-block:clamp(64px,7vw,116px)}
 .script h2 {font-size:clamp(42px,5.2vw,81px);letter-spacing:-.063em;line-height:1.02;margin:20px 0 24px}
-.script h2 em {display:inline-block;font-size:1.06em;white-space:nowrap;letter-spacing:-.058em}
+.script h2 em {display:inline-block;max-width:100%;font-size:1.06em;text-wrap:balance;letter-spacing:-.058em}
 .script .copy {max-width:37ch}
 .steps {list-style:none;display:grid;margin:23px 0 0;padding:0;gap:6px}
 .steps li {position:relative}
