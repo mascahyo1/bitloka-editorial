@@ -16,7 +16,8 @@ header .bar{width:min(95%,1600px)}
 .crumbs:has(li:only-child) li,.crumbs:has(li:only-child) span{color:var(--faint)}
 .intro{display:grid;grid-template-columns:45fr 49fr;align-items:center;gap:6%;padding:clamp(48px,5vw,82px) 0 clamp(64px,6.3vw,104px)}
 .lede,.intro figure,.reading article{min-width:0}
-.intro h1 {font-size:clamp(48px,6.15vw,98px);font-weight:800;line-height:1.04;letter-spacing:-.071em;margin:18px 0 28px}
+.intro h1 {font-size:clamp(48px,6.15vw,98px);font-weight:800;line-height:1.04;letter-spacing:-.061em;word-spacing:.062em;margin:18px 0 28px}
+.shell h2{word-spacing:.055em}
 .intro h1 em{font-family:var(--serif);font-size:1.1em;font-weight:700;letter-spacing:-.065em;display:table;width:fit-content;color:#001b27;position:relative;isolation:isolate;padding:0 .13em .04em 0}
 .intro h1 em::before{content:"";background:var(--lime);position:absolute;inset:9% -1% 0 -4%;transform:rotate(-2.2deg);z-index:-1;clip-path:polygon(0 3%,23% 0,45% 4%,70% 0,78% 3%,100% 1%,99% 69%,100% 98%,74% 96%,58% 100%,31% 98%,17% 95%,0 100%,1% 58%)}
 .intro .copy{max-width:48ch;text-wrap:pretty}

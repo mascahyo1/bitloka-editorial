@@ -40,7 +40,7 @@
         <p class="lead">Kami bikin aplikasi untuk memudahkan<br> pekerjaan sehari-hari.</p>
         <a class="btn" data-testid="lihat-produk" routerLink="/produk">Lihat produk <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></span></a>
       </div>
-      <figure class="art"><img fetchpriority="high" width="1330" height="1182" alt="Pemilik usaha mengecek ponsel sambil membawa dua paket pesanan." src="pemilik-usaha.webp" data-testid="ilustrasi"></figure>
+      <figure class="art"><img fetchpriority="high" width="1330" height="1182" [alt]="page.alt" [src]="page.image" data-testid="ilustrasi"></figure>
     </div>
   </section>
   <div class="band">
