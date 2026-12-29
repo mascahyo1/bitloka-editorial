@@ -18,7 +18,7 @@ for(const p of site.pages) {
   assert(sitemap.includes('<loc>'+url+'</loc>'));
   assert(html.includes('<title>'+p.title+'</title>'),url+' title');
   assert.equal((html.match(/<h1\b/gi)||[]).length,1,url);
-  assert(html.includes('data-testid="breadcrumb"'));
+  assert.equal((html.match(/data-testid="breadcrumb"/g)||[]).length,p.path?1:0,url+' breadcrumb');
   assert.equal((html.match(/rel="canonical"/g)||[]).length,1);
   const tags=html.match(/<(?:meta|link) [^>]+>/g) || [];
   for (const [selector,value] of [['rel="canonical"',url],['name="description"',p.description],['property="og:url"',url],['property="og:title"',p.title],['name="twitter:card"','summary_large_image']]) {
@@ -29,6 +29,7 @@ for(const p of site.pages) {
   const schema=JSON.parse(html.match(/<script[^>]*id="schema"[^>]*>([^<]+)<\/script>/)?.[1]||'{}')['@graph'];
   assert(schema.some(node=>node.url===url && node.name===p.title));
   if(p.path) assert.equal(schema.find(node=>node['@type']==='BreadcrumbList').itemListElement[1].item,url);
+  else assert(!schema.some(node=>node['@type']==='BreadcrumbList'),url+' schema breadcrumb');
   assert(statSync(dir+p.image).size>10000);
   assert(statSync(dir+'share-'+(p.path||'beranda')+'.jpg').size>1000);
   assert(!html.includes('cdn.tailwindcss.com'));

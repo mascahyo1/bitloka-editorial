@@ -47,7 +47,13 @@ try {
     assert.equal(await photo.getAttribute('alt'),p.alt);
     assert.equal(await page.title(),p.title);
     assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),site.url+link(p));
-    assert.equal((await test('breadcrumb').locator('[aria-current]').textContent()).trim(),p.label);
+    if (p.path) {
+      await test('breadcrumb').waitFor({state:'visible'});
+      assert.equal((await test('breadcrumb').locator('[aria-current]').textContent()).trim(),p.label);
+      assert.equal(await test('breadcrumb').getByRole('link',{name:'Beranda'}).getAttribute('href'),base);
+    } else {
+      assert.equal(await test('breadcrumb').count(),0,'Breadcrumb tidak boleh tampil di Beranda');
+    }
     assert.equal(await page.locator('h1').count(),1);
     const excess=await page.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth);
     assert(excess<=1,'Overflow '+excess+'px '+p.path+' '+page.viewportSize().width);

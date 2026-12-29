@@ -1,4 +1,4 @@
-<!-- Navigasi utama, breadcrumb di setiap halaman, dan tautan kebijakan. -->
+<!-- Navigasi utama, breadcrumb halaman turunan, dan tautan kebijakan. -->
 <a class="skip" [routerLink]="['/',current().path]" fragment="isi">Lewati ke isi utama</a>
 <header class="site-head">
   <div class="bar shell">
@@ -26,13 +26,14 @@
   </div>
 </header>
 <main id="isi" tabindex="-1">
-  <nav class="crumbs shell" aria-label="Breadcrumb" data-testid="breadcrumb">
-    <ol><li><i class="fa-solid fa-house" aria-hidden="true"></i>
-      @if(current().path){<a routerLink="/">Beranda</a>} @else {<span aria-current="page">Beranda</span>}
-    </li>
-    @if(current().path){<li><i class="fa-solid fa-chevron-right" aria-hidden="true"></i><span aria-current="page">{{current().label}}</span></li>}
-    </ol>
-  </nav>
+  @if(current().path){
+    <nav class="crumbs shell" aria-label="Breadcrumb" data-testid="breadcrumb">
+      <ol>
+        <li><i class="fa-solid fa-house" aria-hidden="true"></i><a routerLink="/">Beranda</a></li>
+        <li><i class="fa-solid fa-chevron-right" aria-hidden="true"></i><span aria-current="page">{{current().label}}</span></li>
+      </ol>
+    </nav>
+  }
   <router-outlet></router-outlet>
 </main>
 <footer class="shell">

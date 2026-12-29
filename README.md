@@ -2,11 +2,11 @@
 
 [Situs publik](https://mascahyo1.github.io/bitloka-editorial/) · [Sitemap](https://mascahyo1.github.io/bitloka-editorial/sitemap.xml)
 
-Frontend Angular 21, Tailwind CSS 4, Font Awesome, dan Plus Jakarta Sans. Prerender menghasilkan tujuh dokumen HTML. Angular mengambil alih navigasi setelah halaman dimuat.
+Frontend Angular 22, Tailwind CSS 4, Font Awesome, dan Plus Jakarta Sans. Prerender menghasilkan tujuh dokumen HTML. Angular mengambil alih navigasi setelah halaman dimuat. Breadcrumb tersedia pada enam halaman turunan.
 
 ## Pengembangan
 
-Gunakan Node.js 24. Jalankan `npm install`, lalu `npm start`. Untuk memeriksa hasil produksi, jalankan `npm run build`, `npm test`, dan `npm run test:browser` dengan Chrome terpasang. Hasil produksi ada di `dist/bitloka/browser`. Pengujian browser mencakup lebar 390, 768, 1366, dan 1536 piksel serta dua tema.
+Gunakan Node.js 24.15 atau lebih baru dalam seri 24. Jalankan `npm ci`, lalu `npm start`. Untuk memeriksa hasil produksi, jalankan `npm run build`, `npm test`, dan `npm run test:browser` dengan Chrome terpasang. Hasil produksi ada di `dist/bitloka/browser`. Pengujian browser mencakup lebar 390, 768, 1366, dan 1536 piksel serta dua tema.
 
 ## Pengaturan
 
