@@ -19,8 +19,9 @@ for(const p of site.pages) {
   assert(html.includes('<title>'+p.title+'</title>'),url+' title');
   assert.equal((html.match(/<h1\b/gi)||[]).length,1,url);
   assert.equal((html.match(/data-testid="breadcrumb"/g)||[]).length,p.path?1:0,url+' breadcrumb');
-  assert.equal((html.match(/id="simulasi"/g)||[]).length,p.path?0:1,url+' simulasi');
+  assert.equal((html.match(/data-testid="handoff"/g)||[]).length,p.path?0:1,url+' simulasi');
   if(!p.path) {
+    assert.equal((html.match(/\sid="simulasi"/g)||[]).length,1,'Target demo harus unik di Beranda');
     assert(html.includes('Balas sebagai Dina'),'Simulasi Beranda harus tersedia pada prerender');
     assert(html.includes('data-testid="coba-simulasi"'));
     assert(html.includes('data-testid="pesan-sari"'));

@@ -33,7 +33,7 @@ export class Syarat {
       {
           "id": "simulasi",
           "title": "Contoh percakapan",
-          "text": "Nama pelanggan, petugas, dan isi percakapan pada halaman Produk bersifat fiktif. Memilih kategori hanya mengubah contoh yang tampil di perangkat Anda. Tidak ada pesan yang dikirim ke WhatsApp."
+          "text": "Nama pelanggan, petugas, dan isi percakapan di Beranda dan halaman Produk bersifat fiktif. Simulasi hanya mengubah tampilan di perangkat Anda. Tidak ada pesan yang dikirim ke WhatsApp."
       },
       {
           "id": "produk",
